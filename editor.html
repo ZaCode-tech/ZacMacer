@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./editor.css" />
   <link rel="stylesheet" href="./editor/editor.css" />
   <script type="importmap">
   {
@@ -146,6 +145,23 @@
     </aside>
   </main>
 
+  <script>
+    window.showEditorError = function (msg) {
+      var stage = document.getElementById('edStage');
+      if (!stage || stage.querySelector('.ed-error')) return;
+      var box = document.createElement('div');
+      box.className = 'ed-error';
+      box.textContent = 'Erro no estúdio 3D: ' + msg;
+      stage.appendChild(box);
+    };
+    window.addEventListener('error', function (e) {
+      if (e && e.message) window.showEditorError(e.message);
+    });
+    window.addEventListener('unhandledrejection', function (e) {
+      var reason = e && e.reason ? (e.reason.message || String(e.reason)) : 'Erro assíncrono';
+      window.showEditorError(reason);
+    });
+  </script>
   <script type="module" src="./editor.js"></script>
 </body>
 </html>
