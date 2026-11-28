@@ -104,7 +104,7 @@
           </h1>
 
           <p class="hero-subtitle">
-            Especifique as dimensões, escolha lâminas naturais de madeira, inspecione dobradiças e parafusos no Modo Detalhado ou refine cada chapa no Modo Editor.
+            Especifique qualquer um dos 110 móveis sob medida, escolha lâminas naturais, inspecione dobradiças e parafusos no Modo Detalhado ou refine cada chapa e acessório no Modo Editor.
           </p>
 
           <!-- Painel do Configurador Sob Medida -->
@@ -129,7 +129,7 @@
             <textarea
               id="customPrompt"
               rows="2"
-              placeholder="Especifique o mobiliário e divisões internas (ex.: Armário de pia 120 cm com cuba inox, 2 portas e prateleira interna)..."
+              placeholder="Digite qualquer móvel dos 110 modelos (ex.: Armário de pia 120 cm, Painel ripado para TV 180 cm, Cristaleira com portas de vidro, Ilha de cozinha, Penteadeira camarim)..."
             ></textarea>
 
             <!-- Presets de Tipologia -->
@@ -138,6 +138,11 @@
               <button type="button" class="idea-chip" data-w="200" data-h="220" data-d="58" data-idea="Quero criar um guarda-roupa com cabideiro, maleiro e gavetas">Guarda-Roupa</button>
               <button type="button" class="idea-chip" data-w="210" data-h="210" data-d="56" data-idea="Quero criar um armário de cozinha completo com balcão e aéreo">Armário de Cozinha</button>
               <button type="button" class="idea-chip" data-w="180" data-h="94" data-d="56" data-idea="Quero criar um balcão ripado com iluminação LED quente">Balcão Ripado</button>
+              <button type="button" class="idea-chip" data-w="180" data-h="200" data-d="42" data-idea="Painel ripado para TV">Painel Ripado TV</button>
+              <button type="button" class="idea-chip" data-w="160" data-h="55" data-d="45" data-idea="Rack estilo retrô (pés palito)">Rack Retrô</button>
+              <button type="button" class="idea-chip" data-w="100" data-h="195" data-d="42" data-idea="Cristaleira com portas de vidro">Cristaleira</button>
+              <button type="button" class="idea-chip" data-w="180" data-h="78" data-d="90" data-idea="Mesa de jantar retangular">Mesa de Jantar</button>
+              <button type="button" class="idea-chip" data-w="140" data-h="76" data-d="60" data-idea="Escrivaninha com gaveteiro embutido">Escrivaninha</button>
               <button type="button" class="idea-chip" data-w="140" data-h="190" data-d="38" data-idea="Quero criar uma estante com nichos e portas inferiores">Estante</button>
             </div>
 
@@ -145,19 +150,19 @@
             <div class="dimensions-row" id="dimensionsRow">
               <div class="dim-field">
                 <label for="dimWidth" class="mono-tag">LARGURA (CM)</label>
-                <input type="number" id="dimWidth" min="40" max="450" placeholder="120" />
+                <input type="number" id="dimWidth" min="30" max="600" placeholder="120" />
               </div>
               <div class="dim-field">
                 <label for="dimHeight" class="mono-tag">ALTURA (CM)</label>
-                <input type="number" id="dimHeight" min="40" max="300" placeholder="85" />
+                <input type="number" id="dimHeight" min="25" max="350" placeholder="85" />
               </div>
               <div class="dim-field">
                 <label for="dimDepth" class="mono-tag">PROFUND. (CM)</label>
-                <input type="number" id="dimDepth" min="25" max="120" placeholder="56" />
+                <input type="number" id="dimDepth" min="20" max="250" placeholder="56" />
               </div>
             </div>
 
-            <!-- Seletor Interativo de Lâminas de Madeira (Tactile Material Swatches) -->
+            <!-- Seletor Interativo de Lâminas de Madeira -->
             <div class="veneer-selector-box">
               <div class="veneer-header">
                 <span class="mono-tag">LÂMINA NATURAL &amp; ACABAMENTO</span>
@@ -203,7 +208,7 @@
 
         <!-- Coluna Interativa: Estúdio Escuro 3D (Ébano Carbonizado #1B1410) -->
         <div class="stage-wrapper">
-          <!-- Abas com Indicador Deslizante (Spring Animation) -->
+          <!-- Abas com Indicador Deslizante -->
           <div class="mode-tabs-bar" id="modeTabsBar" role="toolbar" aria-label="Modos de visualização técnica">
             <div class="mode-tab-indicator" id="modeTabIndicator" aria-hidden="true"></div>
 
@@ -405,7 +410,7 @@
       </div>
     </section>
 
-    <!-- GALERIA DE PROJETOS & INSPIRAÇÕES (COM FILTRO POR AMBIENTE) -->
+    <!-- GALERIA DE PROJETOS & INSPIRAÇÕES -->
     <section id="projetos" class="works-section">
       <div class="section-header-row reveal-up">
         <div class="section-header" style="margin-bottom:0;">
@@ -504,8 +509,6 @@
           <button type="button" class="cat-filter" data-fam="banheiro">Banheiro</button>
           <button type="button" class="cat-filter" data-fam="escritorio">Escritório</button>
           <button type="button" class="cat-filter" data-fam="lavanderia">Lavanderia</button>
-          <button type="button" class="cat-filter" data-fam="infantil">Infantil</button>
-          <button type="button" class="cat-filter" data-fam="hall">Hall e Varanda</button>
           <button type="button" class="cat-filter" data-fam="comercial">Comercial</button>
           <button type="button" class="cat-filter" data-fam="metalon">Serralheria Metalon</button>
         </div>
