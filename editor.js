@@ -25,11 +25,7 @@ try {
   frameEditorCamera();
 } catch (err) {
   console.error('Erro ao iniciar o Modo Editor:', err);
-  const stage = document.getElementById('edStage');
-  if (stage) {
-    const box = document.createElement('div');
-    box.className = 'ed-error';
-    box.textContent = `Não foi possível iniciar o estúdio 3D do editor: ${err.message || err}`;
-    stage.appendChild(box);
+  if (window.showEditorError) {
+    window.showEditorError(err.message || String(err));
   }
 }
