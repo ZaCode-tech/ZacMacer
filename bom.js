@@ -21,6 +21,24 @@ export function computeBOM(spec, parts) {
   }
 
   const find = (re) => parts.filter((p) => re.test(p.name));
+
+  // Projeto do Modo Editor com uniões: a lista de ferragens vem das uniões feitas (parafusos, cavilhas, dobradiças, corrediças...)
+  if (spec.joints && spec.joints.length) {
+    const LBL = { conf: 'Parafuso Confirmat 7 × 60 mm', cav: 'Cavilha de madeira 8 × 30 mm + cola', par: 'Parafuso 4,0 × 40 mm', cant: 'Cantoneira + parafuso 4,0 × 25 mm', dob: 'Dobradiça de caneco 35 mm', cor: 'Corrediça telescópica (par)', ped: 'Parafuso M8 × 30 mm com bucha de garra (pé)' };
+    const g = {};
+    const byId = Object.fromEntries((spec.parts || []).map((q) => [q.id, q]));
+    const drawers = new Set();
+    spec.joints.forEach((j) => {
+      if (j.k === 'cor') { const d = [byId[j.a], byId[j.b]].find((q) => q && q.t === 'gaveta'); drawers.add(d ? d.id : j.id); return; }   // 1 par de corrediças por gaveta
+      g[j.k] = (g[j.k] || 0) + (j.n || 1);
+    });
+    if (drawers.size) g.cor = drawers.size;
+    Object.entries(g).forEach(([k, q]) => add(LBL[k] || k, q, 'união do Modo Editor'));
+    const accs2 = {};
+    parts.filter((p) => p.acc).forEach((p) => { accs2[p.name] = (accs2[p.name] || 0) + 1; });
+    Object.entries(accs2).forEach(([nm, q]) => add(nm, q, 'acessório'));
+    return out;
+  }
   const T = 2.2;
   const conf = T <= 1.6 ? '7 × 40' : T <= 1.9 ? '7 × 50' : '7 × 60';
 

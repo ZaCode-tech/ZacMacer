@@ -61,7 +61,12 @@ export function clearJoints() { change(() => { S.project.joints = []; }); }
 
 export const jointSummary = () => {
   const g = {};
-  S.project.joints.forEach((j) => { g[j.k] = (g[j.k] || 0) + j.n; });
+  const P = S.project.parts, drawers = new Set();
+  S.project.joints.forEach((jt) => {
+    if (jt.k === 'cor') { const d = [P.find((q) => q.id === jt.a), P.find((q) => q.id === jt.b)].find((q) => q && q.t === 'gaveta'); drawers.add(d ? d.id : jt.id); return; }
+    g[jt.k] = (g[jt.k] || 0) + jt.n;
+  });
+  if (drawers.size) g.cor = drawers.size;
   return Object.entries(g).map(([k, n]) => `${n}× ${CONN[k]}`);
 };
 
