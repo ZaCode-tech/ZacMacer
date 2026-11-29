@@ -61,7 +61,7 @@ export function computeBOM(spec, parts) {
   const hinges = hingesBase + flaps.length * 2;
   add('Pistão a gás 60 N (porta basculante)', flaps.length * 2);
   add('Kit trilho de correr (trilho duplo + roldanas)', sliders.length);
-  add('Dobradiça de caneco 35 mm com amortecedor', hinges, 'até 100 cm: 2 · até 160: 3 · até 200: 4 · acima: 5');
+  add('Dobradiça de caneco 35 mm com amortecedor', hinges, '2 até 100 cm, 3 até 160, 4 até 200, 5 acima');
   add('Parafuso 3,5 × 13 mm (dobradiças)', hinges * 4, '2 na base + 2 no caneco');
 
   const drawers = find(/^Gaveta/);

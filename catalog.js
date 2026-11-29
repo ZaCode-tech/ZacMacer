@@ -59,7 +59,7 @@ CTX.forEach(([fam, famName, title, h, d, bases, tops, weights, [c0, c1], [r0, r1
     seen.add(dna);
     const types = [...new Set([...dna.matchAll(/([A-Z])\d/g)].map((m) => m[1]))].map((t) => TYPE_NAME[t]);
     const feat = types.length > 1 ? `${types.slice(0, -1).join(', ')} e ${types[types.length - 1]}` : types[0];
-    add({ fam, famName, dna, d, h, w: Math.round(sumW + (n + 1) * T2), name: `${title} ${n} ${n > 1 ? 'colunas' : 'coluna'} · ${feat}` });
+    add({ fam, famName, dna, d, h, w: Math.round(sumW + (n + 1) * T2), name: `${title} ${n} ${n > 1 ? 'colunas' : 'coluna'}, com ${feat}` });
     made++;
   }
 });
@@ -75,7 +75,7 @@ MT.forEach(([kind, title, w, h, d, levels, canDrawer]) => {
   levels.forEach((lv) => ['none', 'H', 'X'].forEach((brace) => [0, 1].forEach((drawer) => [0, 1].forEach((legs6) => [0, 1].forEach((back) => {
     if ((drawer && !canDrawer) || (back && (kind === 'banco' || kind === 'mesa')) || (legs6 && w < 140)) return;
     const bits = [lv ? `${lv} prateleira${lv > 1 ? 's' : ''}` : 'só tampo', brace === 'H' ? 'travessa lateral' : brace === 'X' ? 'contraventamento em X' : '', drawer ? 'gaveta' : '', legs6 ? '6 pernas' : '', back ? 'fundo fechado' : ''].filter(Boolean);
-    add({ fam: 'metalon', famName: 'Serralheria Metalon', mt: { kind, levels: lv, brace, drawer, legs6, back }, w, h, d, name: `${title} · ${bits.join(', ')}` });
+    add({ fam: 'metalon', famName: 'Serralheria Metalon', mt: { kind, levels: lv, brace, drawer, legs6, back }, w, h, d, name: `${title}, ${bits.join(', ')}` });
   })))));
 });
 
